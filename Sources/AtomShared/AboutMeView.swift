@@ -1,0 +1,162 @@
+import SwiftUI
+
+public enum AboutMeApp {
+    case eval, betterYouTube, bmsPilot
+
+    fileprivate var name: String {
+        switch self {
+        case .eval: "Eval"
+        case .betterYouTube: "Better YouTube"
+        case .bmsPilot: "BMS Pilot"
+        }
+    }
+}
+
+public struct AboutMeView<Feedback: View>: View {
+    @Environment(\.colorScheme) private var colorScheme
+    @Environment(\.locale) private var locale
+
+    private let app: AboutMeApp
+    private let feedback: () -> Feedback
+
+    public init(app: AboutMeApp, @ViewBuilder feedback: @escaping () -> Feedback) {
+        self.app = app
+        self.feedback = feedback
+    }
+
+    public var body: some View {
+        Form {
+            Section {
+                VStack(alignment: .leading, spacing: 12) {
+                    Label(localized("Hi, I'm Atom!"), systemImage: "hand.wave.fill")
+                        .font(.title2.weight(.semibold))
+                        .foregroundStyle(.tint)
+                    Text(localized("I'm an INSA Lyon student and the person behind \(app.name) and One BMS. One student, a few projects, and a lot of batteries to understand!"))
+                }
+                .padding(.vertical, 4)
+                .listRowSeparator(.hidden)
+
+                // Keep the night skyline in frame and centre the clouds on the ridge.
+                Color.clear
+                    .aspectRatio(3, contentMode: .fit)
+                    .overlay(alignment: colorScheme == .dark ? .bottom : .center) {
+                        Image("AboutMeLandscape", bundle: .module)
+                            .resizable()
+                            .scaledToFill()
+                    }
+                    .clipped()
+                    #if os(macOS)
+                    .clipShape(.rect(cornerRadius: 8, style: .continuous))
+                    #endif
+                    .listRowInsets(EdgeInsets())
+                    .listRowSeparator(.hidden)
+                    .accessibilityHidden(true)
+            }
+
+            Section(localized("Find me online")) {
+                Link(destination: URL(string: "https://atom.craft.me/portfolio-cv")!) {
+                    Label(localized("Portfolio"), systemImage: "arrow.up.forward.circle.fill")
+                }
+                Link(destination: URL(string: "https://github.com/atomtoto")!) {
+                    Label("GitHub · atomtoto", systemImage: "arrow.up.forward.circle")
+                }
+                Link(destination: URL(string: "https://www.instagram.com/atom_2jong/")!) {
+                    Label("Instagram · @atom_2jong", systemImage: "arrow.up.forward.circle")
+                }
+                Link(destination: URL(string: "https://x.com/atom_2jong")!) {
+                    Label("Twitter · @atom_2jong", systemImage: "arrow.up.forward.circle")
+                }
+            }
+
+            if app == .bmsPilot {
+                Section(localized("One BMS")) {
+                    Text(localized("Alongside this app, I'm designing One BMS: a modular battery management system. The idea is to let identical, independent modules work together as peers, from a DIY e-bike battery to larger packs."))
+                    Text(localized("One BMS is still in development, with no hardware prototype yet. \(app.name) is its companion app; One BMS connectivity is still to come."))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    LabeledContent {
+                        Text(localized("Coming soon"))
+                    } label: {
+                        Label(localized("One BMS website"), systemImage: "globe")
+                    }
+                    .foregroundStyle(.secondary)
+                }
+            }
+
+            Section {
+                if app != .betterYouTube {
+                    otherApp(
+                        "Better YouTube",
+                        description: "An unofficial YouTube app with native playback controls, playlists and offline downloads.",
+                        repository: "Better-YouTube",
+                        icon: "BetterYouTubeAppIcon"
+                    )
+                }
+                if app != .eval {
+                    otherApp(
+                        "Eval",
+                        description: "A calculator for formulas, variables and units, with live results and equation solving.",
+                        repository: "Eval",
+                        icon: "EvalAppIcon"
+                    )
+                }
+                otherApp(
+                    "Refine",
+                    description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
+                    repository: "Refine",
+                    icon: "RefineAppIcon"
+                )
+            } header: {
+                Text(localized("My other apps"))
+            } footer: {
+                Text(localized("Explore these projects on GitHub."))
+            }
+
+            Section {
+                Text(localized("Thanks for giving \(app.name) a try. A bug report, an idea, or a few kind words are always welcome!"))
+                NavigationLink(destination: feedback) {
+                    Label(localized("Say hello or share an idea"), systemImage: "text.bubble")
+                }
+            }
+        }
+        .navigationTitle(localized("About Me"))
+        #if os(iOS)
+        .navigationBarTitleDisplayMode(.inline)
+        #endif
+    }
+
+    private func otherApp(
+        _ name: String,
+        description: String.LocalizationValue,
+        repository: String,
+        icon: String
+    ) -> some View {
+        Link(destination: URL(string: "https://github.com/atomtoto/\(repository)")!) {
+            HStack(spacing: 12) {
+                Image(icon, bundle: .module)
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: 40, height: 40)
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(name)
+                        .foregroundStyle(.primary)
+                    Text(localized(description))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer()
+                Image(systemName: "chevron.right")
+                    .font(.footnote.weight(.semibold))
+                    .foregroundStyle(.tertiary)
+            }
+            .padding(.vertical, 2)
+        }
+        .foregroundStyle(.primary)
+    }
+
+    private func localized(_ text: String.LocalizationValue) -> String {
+        atomSharedString(text, locale: locale)
+    }
+}
