@@ -122,17 +122,6 @@
         }
       }
     },
-    "Explore these projects on GitHub.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Découvrez ces projets sur GitHub."
-          }
-        }
-      }
-    },
     "Feedback": {
       "extractionState": "manual",
       "localizations": {
@@ -195,6 +184,17 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je suis étudiant à l'INSA Lyon et la personne derrière %@ et One BMS. Un étudiant, quelques projets, et beaucoup de batteries à comprendre !"
+          }
+        }
+      }
+    },
+    "Monitor cell voltages, temperatures, and battery status over Bluetooth.": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Surveillez les tensions des cellules, les températures et l’état de la batterie via Bluetooth."
           }
         }
       }

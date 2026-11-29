@@ -88,28 +88,33 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "Better YouTube",
                         description: "An unofficial YouTube app with native playback controls, playlists and offline downloads.",
-                        repository: "Better-YouTube",
+                        destination: URL(string: "https://github.com/atomtoto/Better-YouTube")!,
                         icon: "BetterYouTubeAppIcon"
+                    )
+                }
+                if app != .bmsPilot {
+                    otherApp(
+                        "BMS Pilot",
+                        description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
+                        icon: "BMSPilotAppIcon"
                     )
                 }
                 if app != .eval {
                     otherApp(
                         "Eval",
                         description: "A calculator for formulas, variables and units, with live results and equation solving.",
-                        repository: "Eval",
+                        destination: URL(string: "https://github.com/atomtoto/Eval")!,
                         icon: "EvalAppIcon"
                     )
                 }
                 otherApp(
                     "Refine",
                     description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
-                    repository: "Refine",
+                    destination: URL(string: "https://github.com/atomtoto/Refine")!,
                     icon: "RefineAppIcon"
                 )
             } header: {
                 Text(localized("My other apps"))
-            } footer: {
-                Text(localized("Explore these projects on GitHub."))
             }
 
             Section {
@@ -125,35 +130,42 @@ public struct AboutMeView<Feedback: View>: View {
         #endif
     }
 
+    @ViewBuilder
     private func otherApp(
         _ name: String,
         description: String.LocalizationValue,
-        repository: String,
+        destination: URL? = nil,
         icon: String
     ) -> some View {
-        Link(destination: URL(string: "https://github.com/atomtoto/\(repository)")!) {
-            HStack(spacing: 12) {
-                Image(icon, bundle: .module)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 40, height: 40)
-                    .accessibilityHidden(true)
-                VStack(alignment: .leading, spacing: 3) {
-                    Text(name)
-                        .foregroundStyle(.primary)
-                    Text(localized(description))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
-                }
-                .multilineTextAlignment(.leading)
-                Spacer()
+        let label = HStack(spacing: 12) {
+            Image(icon, bundle: .module)
+                .resizable()
+                .scaledToFit()
+                .frame(width: 40, height: 40)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(name)
+                    .foregroundStyle(.primary)
+                Text(localized(description))
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+            .multilineTextAlignment(.leading)
+            Spacer()
+            if destination != nil {
                 Image(systemName: "chevron.right")
                     .font(.footnote.weight(.semibold))
                     .foregroundStyle(.tertiary)
             }
-            .padding(.vertical, 2)
         }
-        .foregroundStyle(.primary)
+        .padding(.vertical, 2)
+        if let destination {
+            Link(destination: destination) { label }
+                .foregroundStyle(.primary)
+        } else {
+            label
+                .accessibilityElement(children: .combine)
+        }
     }
 
     private func localized(_ text: String.LocalizationValue) -> String {
