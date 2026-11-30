@@ -99,6 +99,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "BMS Pilot",
                         description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
+                        destination: URL(string: "https://github.com/atomtoto/BMS-Pilot")!,
                         icon: "BMSPilotAppIcon"
                     )
                 }
