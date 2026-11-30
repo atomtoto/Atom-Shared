@@ -16,6 +16,9 @@ public struct AboutMeView<Feedback: View>: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.locale) private var locale
 
+    /// The size of the other apps' icons, scaled with the text like the app icon previews.
+    @ScaledMetric(relativeTo: .body) private var appIconSize: CGFloat = 40
+
     private let app: AboutMeApp
     private let feedback: () -> Feedback
 
@@ -138,10 +141,13 @@ public struct AboutMeView<Feedback: View>: View {
         icon: String
     ) -> some View {
         let label = HStack(spacing: 12) {
+            // App icon sets cannot be drawn in an app, so each app shows a small copy of
+            // its icon, masked with the Home Screen's continuous corner radius like the
+            // previews in the app icon pickers.
             Image(icon, bundle: .module)
                 .resizable()
-                .scaledToFit()
-                .frame(width: 40, height: 40)
+                .frame(width: appIconSize, height: appIconSize)
+                .clipShape(.rect(cornerRadius: appIconSize * 0.225, style: .continuous))
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 3) {
                 Text(name)
