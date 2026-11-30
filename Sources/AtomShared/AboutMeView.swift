@@ -37,7 +37,7 @@ public struct AboutMeView<Feedback: View>: View {
                     if app == .bmsPilot {
                         Text(localized("I'm an INSA Lyon student and the person behind \(app.name) and One BMS. One student, a few projects, and a lot of batteries to understand!"))
                     } else {
-                        Text(localized("I'm an INSA Lyon student and the person behind \(app.name). One student, a few projects!"))
+                        Text(localized("I'm an INSA Lyon student and the person behind \(app.name)."))
                     }
                 }
                 .padding(.vertical, 4)
