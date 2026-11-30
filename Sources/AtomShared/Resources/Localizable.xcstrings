@@ -1,413 +1,413 @@
 {
-  "sourceLanguage": "en",
-  "strings": {
-    "A calculator for formulas, variables and units, with live results and equation solving.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Une calculatrice pour les formules, les variables et les unités, avec calcul instantané et résolution d’équations."
+  "sourceLanguage" : "en",
+  "strings" : {
+    "A calculator for formulas, variables and units, with live results and equation solving." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une calculatrice pour les formules, les variables et les unités, avec calcul instantané et résolution d’équations."
           }
         }
       }
     },
-    "About Me": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À propos de moi"
+    "About Me" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos de moi"
           }
         }
       }
     },
-    "Alongside this app, I'm designing One BMS: a modular battery management system. The idea is to let identical, independent modules work together as peers, from a DIY e-bike battery to larger packs.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "À côté de cette app, je conçois One BMS : un système de gestion de batterie modulaire. L'idée est de laisser des modules identiques et indépendants travailler ensemble comme des pairs, d'une batterie de vélo DIY à des packs plus gros."
+    "Alongside this app, I'm designing One BMS: a modular battery management system. The idea is to let identical, independent modules work together as peers, from a DIY e-bike battery to larger packs." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À côté de cette app, je conçois One BMS : un système de gestion de batterie modulaire. L'idée est de laisser des modules identiques et indépendants travailler ensemble comme des pairs, d'une batterie de vélo DIY à des packs plus gros."
           }
         }
       }
     },
-    "An unofficial YouTube app with native playback controls, playlists and offline downloads.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Un client YouTube indépendant avec des commandes de lecture natives, des playlists et des téléchargements hors ligne."
+    "An unofficial YouTube app with native playback controls, playlists and offline downloads." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un client YouTube indépendant avec des commandes de lecture natives, des playlists et des téléchargements hors ligne."
           }
         }
       }
     },
-    "Analyse and enhance your music files on your iPhone, with before-and-after listening.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Analysez et améliorez vos fichiers musicaux sur iPhone, avec une écoute avant et après traitement."
+    "Analyse and enhance your music files on your iPhone, with before-and-after listening." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Analysez et améliorez vos fichiers musicaux sur iPhone, avec une écoute avant et après traitement."
           }
         }
       }
     },
-    "Check that an app is available to open this link and try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vérifiez qu'une app peut ouvrir ce lien, puis réessayez."
+    "Check that an app is available to open this link and try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez qu'une app peut ouvrir ce lien, puis réessayez."
           }
         }
       }
     },
-    "Coming soon": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bientôt disponible"
+    "Coming soon" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bientôt disponible"
           }
         }
       }
     },
-    "Could not prepare the GitHub link for this message.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le lien GitHub n'a pas pu être préparé pour ce message."
+    "Could not prepare the email link for this message." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lien e-mail n'a pas pu être préparé pour ce message."
           }
         }
       }
     },
-    "Could not prepare the email link for this message.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le lien e-mail n'a pas pu être préparé pour ce message."
+    "Could not prepare the GitHub link for this message." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le lien GitHub n'a pas pu être préparé pour ce message."
           }
         }
       }
     },
-    "Could not send your feedback. Please try again.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le commentaire n'a pas pu être envoyé. Veuillez réessayer."
+    "Could not send your feedback. Please try again." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le commentaire n'a pas pu être envoyé. Veuillez réessayer."
           }
         }
       }
     },
-    "Email address (optional)": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adresse e-mail (facultative)"
+    "Email address (optional)" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse e-mail (facultative)"
           }
         }
       }
     },
-    "Feedback": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commentaires"
+    "Feedback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Commentaires"
           }
         }
       }
     },
-    "Feedback message": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Message du commentaire"
+    "Feedback message" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Message du commentaire"
           }
         }
       }
     },
-    "Feedback sending is not configured yet.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'envoi de commentaires n'est pas encore configuré."
+    "Feedback sending is not configured yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'envoi de commentaires n'est pas encore configuré."
           }
         }
       }
     },
-    "Find me online": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Retrouvez-moi en ligne"
+    "Find me online" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Retrouvez-moi en ligne"
           }
         }
       }
     },
-    "Hi, I'm Atom!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Salut, moi c'est Atom !"
+    "Hi, I'm Atom!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Salut, moi c'est Atom !"
           }
         }
       }
     },
-    "I'm an INSA Lyon student and the person behind %@. One student, a few projects!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je suis étudiant à l'INSA Lyon et la personne derrière %@. Un étudiant, quelques projets !"
+    "I'm an INSA Lyon student and the person behind %@ and One BMS. One student, a few projects, and a lot of batteries to understand!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je suis étudiant à l'INSA Lyon et la personne derrière %@ et One BMS. Un étudiant, quelques projets, et beaucoup de batteries à comprendre !"
           }
         }
       }
     },
-    "I'm an INSA Lyon student and the person behind %@ and One BMS. One student, a few projects, and a lot of batteries to understand!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Je suis étudiant à l'INSA Lyon et la personne derrière %@ et One BMS. Un étudiant, quelques projets, et beaucoup de batteries à comprendre !"
+    "I'm an INSA Lyon student and the person behind %@." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je suis étudiant à l'INSA Lyon et la personne derrière %@."
           }
         }
       }
     },
-    "My other apps": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mes autres apps"
+    "My other apps" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mes autres apps"
           }
         }
       }
     },
-    "One BMS": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One BMS"
+    "One BMS" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One BMS"
           }
         }
       }
     },
-    "One BMS is still in development, with no hardware prototype yet. %@ is its companion app; One BMS connectivity is still to come.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "One BMS est encore en développement, sans prototype matériel pour l'instant. %@ est son app compagnon ; la connectivité One BMS viendra plus tard."
+    "One BMS is still in development, with no hardware prototype yet. %@ is its companion app; One BMS connectivity is still to come." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "One BMS est encore en développement, sans prototype matériel pour l'instant. %@ est son app compagnon ; la connectivité One BMS viendra plus tard."
           }
         }
       }
     },
-    "One BMS website": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Site web d'One BMS"
+    "One BMS website" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Site web d'One BMS"
           }
         }
       }
     },
-    "Open a GitHub Issue": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ouvrir une issue GitHub"
+    "Open a GitHub Issue" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir une issue GitHub"
           }
         }
       }
     },
-    "Other ways to send feedback": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Autres moyens d'envoyer un commentaire"
+    "Other ways to send feedback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autres moyens d'envoyer un commentaire"
           }
         }
       }
     },
-    "Portfolio": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Portfolio"
+    "Portfolio" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Portfolio"
           }
         }
       }
     },
-    "Say hello or share an idea": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dites bonjour ou partagez une idée"
+    "Say hello or share an idea" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dites bonjour ou partagez une idée"
           }
         }
       }
     },
-    "Send": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyer"
+    "Send" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer"
           }
         }
       }
     },
-    "Send an Email": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoyer un e-mail"
+    "Send an Email" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer un e-mail"
           }
         }
       }
     },
-    "Sending…": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Envoi…"
+    "Sending…" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi…"
           }
         }
       }
     },
-    "Thanks for giving %@ a try. A bug report, an idea, or a few kind words are always welcome!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Merci d’essayer %@. Un rapport de bug, une idée ou quelques mots gentils sont toujours les bienvenus !"
+    "Thanks for giving %@ a try. A bug report, an idea, or a few kind words are always welcome!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci d’essayer %@. Un rapport de bug, une idée ou quelques mots gentils sont toujours les bienvenus !"
           }
         }
       }
     },
-    "The GitHub repository is private, so you need access to open an issue.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le dépôt GitHub est privé : il faut y avoir accès pour ouvrir une issue."
+    "The contact email is not configured yet." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L'adresse e-mail de contact n'est pas encore configurée."
           }
         }
       }
     },
-    "The contact email is not configured yet.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'adresse e-mail de contact n'est pas encore configurée."
+    "The GitHub repository is private, so you need access to open an issue." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le dépôt GitHub est privé : il faut y avoir accès pour ouvrir une issue."
           }
         }
       }
     },
-    "Unable to Open Link": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Impossible d'ouvrir le lien"
+    "Unable to Open Link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Impossible d'ouvrir le lien"
           }
         }
       }
     },
-    "You can also open an issue on the app's public GitHub repository.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vous pouvez aussi ouvrir une issue dans le dépôt GitHub public de l'app."
+    "You can also open an issue on the app's public GitHub repository." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pouvez aussi ouvrir une issue dans le dépôt GitHub public de l'app."
           }
         }
       }
     },
-    "Your feedback": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre commentaire"
+    "Your feedback" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre commentaire"
           }
         }
       }
     },
-    "Your feedback was accepted. Thank you!": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre commentaire a bien été accepté. Merci !"
+    "Your feedback was accepted. Thank you!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre commentaire a bien été accepté. Merci !"
           }
         }
       }
     },
-    "Your message and optional email address are sent to Formspree. Include an email address if you would like a reply.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Votre message et votre adresse e-mail facultative sont envoyés à Formspree. Indiquez une adresse e-mail si vous souhaitez recevoir une réponse."
+    "Your message and optional email address are sent to Formspree. Include an email address if you would like a reply." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre message et votre adresse e-mail facultative sont envoyés à Formspree. Indiquez une adresse e-mail si vous souhaitez recevoir une réponse."
           }
         }
       }
     }
   },
-  "version": "1.0"
+  "version" : "1.0"
 }
