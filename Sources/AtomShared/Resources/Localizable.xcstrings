@@ -177,6 +177,17 @@
         }
       }
     },
+    "I'm an INSA Lyon student and the person behind %@. One student, a few projects!": {
+      "extractionState": "manual",
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Je suis étudiant à l'INSA Lyon et la personne derrière %@. Un étudiant, quelques projets !"
+          }
+        }
+      }
+    },
     "I'm an INSA Lyon student and the person behind %@ and One BMS. One student, a few projects, and a lot of batteries to understand!": {
       "extractionState": "manual",
       "localizations": {
@@ -184,17 +195,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Je suis étudiant à l'INSA Lyon et la personne derrière %@ et One BMS. Un étudiant, quelques projets, et beaucoup de batteries à comprendre !"
-          }
-        }
-      }
-    },
-    "Monitor cell voltages, temperatures, and battery status over Bluetooth.": {
-      "extractionState": "manual",
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Surveillez les tensions des cellules, les températures et l’état de la batterie via Bluetooth."
           }
         }
       }

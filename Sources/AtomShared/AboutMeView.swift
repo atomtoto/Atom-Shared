@@ -34,7 +34,11 @@ public struct AboutMeView<Feedback: View>: View {
                     Label(localized("Hi, I'm Atom!"), systemImage: "hand.wave.fill")
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(.tint)
-                    Text(localized("I'm an INSA Lyon student and the person behind \(app.name) and One BMS. One student, a few projects, and a lot of batteries to understand!"))
+                    if app == .bmsPilot {
+                        Text(localized("I'm an INSA Lyon student and the person behind \(app.name) and One BMS. One student, a few projects, and a lot of batteries to understand!"))
+                    } else {
+                        Text(localized("I'm an INSA Lyon student and the person behind \(app.name). One student, a few projects!"))
+                    }
                 }
                 .padding(.vertical, 4)
                 .listRowSeparator(.hidden)
@@ -93,14 +97,6 @@ public struct AboutMeView<Feedback: View>: View {
                         description: "An unofficial YouTube app with native playback controls, playlists and offline downloads.",
                         destination: URL(string: "https://github.com/atomtoto/Better-YouTube")!,
                         icon: "BetterYouTubeAppIcon"
-                    )
-                }
-                if app != .bmsPilot {
-                    otherApp(
-                        "BMS Pilot",
-                        description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
-                        destination: URL(string: "https://github.com/atomtoto/BMS-Pilot")!,
-                        icon: "BMSPilotAppIcon"
                     )
                 }
                 if app != .eval {
