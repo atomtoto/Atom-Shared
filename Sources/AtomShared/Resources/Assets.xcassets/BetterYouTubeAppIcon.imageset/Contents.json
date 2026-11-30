@@ -3,6 +3,16 @@
     {
       "filename" : "BetterYouTubeAppIcon.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "BetterYouTubeAppIcon-Dark.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {

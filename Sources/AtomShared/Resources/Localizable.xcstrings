@@ -199,6 +199,17 @@
         }
       }
     },
+    "Monitor cell voltages, temperatures, and battery status over Bluetooth." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Surveillez les tensions des cellules, les températures et l’état de la batterie via Bluetooth."
+          }
+        }
+      }
+    },
     "My other apps" : {
       "extractionState" : "manual",
       "localizations" : {

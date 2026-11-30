@@ -99,6 +99,14 @@ public struct AboutMeView<Feedback: View>: View {
                         icon: "BetterYouTubeAppIcon"
                     )
                 }
+                if app != .bmsPilot {
+                    otherApp(
+                        "BMS Pilot",
+                        description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
+                        destination: URL(string: "https://github.com/atomtoto/BMS-Pilot")!,
+                        icon: "BMSPilotAppIcon"
+                    )
+                }
                 if app != .eval {
                     otherApp(
                         "Eval",
@@ -138,14 +146,7 @@ public struct AboutMeView<Feedback: View>: View {
         icon: String
     ) -> some View {
         let label = HStack(spacing: 12) {
-            // App icon sets cannot be drawn in an app, so each app shows a small copy of
-            // its icon, masked with the Home Screen's continuous corner radius like the
-            // previews in the app icon pickers.
-            Image(icon, bundle: .module)
-                .resizable()
-                .frame(width: appIconSize, height: appIconSize)
-                .clipShape(.rect(cornerRadius: appIconSize * 0.225, style: .continuous))
-                .accessibilityHidden(true)
+            AppIconPreview(Image(icon, bundle: .module), size: appIconSize)
             VStack(alignment: .leading, spacing: 3) {
                 Text(name)
                     .foregroundStyle(.primary)

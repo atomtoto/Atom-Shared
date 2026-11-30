@@ -3,6 +3,16 @@
     {
       "filename" : "EvalAppIcon.png",
       "idiom" : "universal"
+    },
+    {
+      "appearances" : [
+        {
+          "appearance" : "luminosity",
+          "value" : "dark"
+        }
+      ],
+      "filename" : "EvalAppIcon-Dark.png",
+      "idiom" : "universal"
     }
   ],
   "info" : {
