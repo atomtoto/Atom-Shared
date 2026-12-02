@@ -61,11 +61,16 @@ public struct AboutMeView<Feedback: View>: View {
             }
 
             Section(localized("Find me online")) {
-                Link(destination: URL(string: "https://atom.craft.me/portfolio-cv")!) {
-                    Label(localized("Portfolio"), systemImage: "arrow.up.forward.circle.fill")
-                }
+                LinkPreview(destination: URL(string: "https://atom.craft.me/portfolio-cv")!, title: localized("Portfolio"))
                 Link(destination: URL(string: "https://github.com/atomtoto")!) {
-                    Label("GitHub · atomtoto", systemImage: "arrow.up.forward.circle")
+                    Label {
+                        Text("GitHub · atomtoto")
+                    } icon: {
+                        Image("GitHubLogo", bundle: .module)
+                            .resizable()
+                            .scaledToFit()
+                            .frame(width: 18, height: 18)
+                    }
                 }
                 Link(destination: URL(string: "https://www.instagram.com/atom_2jong/")!) {
                     Label("Instagram · @atom_2jong", systemImage: "arrow.up.forward.circle")
