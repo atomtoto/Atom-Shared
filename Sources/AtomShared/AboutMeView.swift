@@ -31,7 +31,11 @@ public struct AboutMeView<Feedback: View>: View {
         Form {
             Section {
                 VStack(alignment: .leading, spacing: 12) {
-                    Label(localized("Hi, I'm Atom!"), systemImage: "hand.wave.fill")
+                    Label {
+                        Text(localized("Hi, I'm Atom!"))
+                    } icon: {
+                        Text("🤟")
+                    }
                         .font(.title2.weight(.semibold))
                         .foregroundStyle(.tint)
                     if app == .bmsPilot {
