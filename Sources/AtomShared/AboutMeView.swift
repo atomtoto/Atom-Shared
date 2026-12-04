@@ -30,7 +30,7 @@ public struct AboutMeView<Feedback: View>: View {
     public var body: some View {
         Form {
             Section {
-                VStack(alignment: .leading, spacing: 12) {
+                VStack(alignment: .leading, spacing: 8) {
                     Label {
                         Text(localized("Hi, I'm Atom!"))
                     } icon: {
