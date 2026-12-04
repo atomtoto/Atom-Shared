@@ -65,7 +65,7 @@ public struct AboutMeView<Feedback: View>: View {
             }
 
             Section(localized("Find me online")) {
-                LinkPreview(destination: URL(string: "https://atom.craft.me/portfolio-cv")!, title: localized("Portfolio"))
+                LinkPreview(destination: PortfolioLink.destination(locale: locale), title: localized("Portfolio"))
                 Link(destination: URL(string: "https://github.com/atomtoto")!) {
                     Label {
                         Text("GitHub · atomtoto")
