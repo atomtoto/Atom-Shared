@@ -162,6 +162,8 @@ func localization() {
     let english = Locale(identifier: "en_US")
     #expect(atomSharedString("About Me", locale: french) == "À propos de moi")
     #expect(atomSharedString("About Me", locale: english) == "About Me")
+    #expect(atomSharedString("Copy Link", locale: french) == "Copier le lien")
+    #expect(atomSharedString("Copy Link", locale: english) == "Copy Link")
     let app = "Eval"
     #expect(atomSharedString("Thanks for giving \(app) a try. A bug report, an idea, or a few kind words are always welcome!", locale: french).hasPrefix("Merci d’essayer Eval."))
 }
