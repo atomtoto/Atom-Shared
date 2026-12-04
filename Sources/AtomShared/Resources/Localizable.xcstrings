@@ -78,6 +78,17 @@
         }
       }
     },
+    "Copy Link" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Copier le lien"
+          }
+        }
+      }
+    },
     "Could not prepare the email link for this message." : {
       "extractionState" : "manual",
       "localizations" : {

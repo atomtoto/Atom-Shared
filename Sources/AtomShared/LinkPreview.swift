@@ -1,8 +1,16 @@
 import SwiftUI
+#if os(iOS)
+import UIKit
+#elseif os(macOS)
+import AppKit
+#endif
 
 /// A link shown as a cover card: artwork fills the row, the page title and
-/// address sit on a scrim, and tapping the card opens the URL.
+/// address sit on a scrim, tapping the card opens the URL, and a long press
+/// offers to copy or share it.
 public struct LinkPreview: View {
+    @Environment(\.locale) private var locale
+
     private let destination: URL
     private let title: String
 
@@ -59,6 +67,12 @@ public struct LinkPreview: View {
                 .shadow(color: .black.opacity(0.18), radius: 8, y: 3)
         }
         .accessibilityLabel(title)
+        .contextMenu {
+            Button(action: copyLink) {
+                Label(localized("Copy Link"), systemImage: "doc.on.doc")
+            }
+            ShareLink(item: destination)
+        }
     }
 
     private var cardShape: RoundedRectangle {
@@ -67,5 +81,18 @@ public struct LinkPreview: View {
 
     private var address: String {
         (destination.host() ?? "") + destination.path()
+    }
+
+    private func copyLink() {
+        #if os(iOS)
+        UIPasteboard.general.url = destination
+        #elseif os(macOS)
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(destination.absoluteString, forType: .string)
+        #endif
+    }
+
+    private func localized(_ text: String.LocalizationValue) -> String {
+        atomSharedString(text, locale: locale)
     }
 }
