@@ -1,7 +1,6 @@
 # AtomShared
 
-AtomShared provides the SwiftUI About Me page and feedback form used by Eval,
-Better YouTube and BMS Pilot. It includes English and French strings and the
+AtomShared provides the SwiftUI About Me page and feedback form. It includes English and French strings and the
 About Me images. Each app supplies its own `FeedbackDestination` and applies
 its own settings-page styling.
 
