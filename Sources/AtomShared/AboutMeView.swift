@@ -1,13 +1,14 @@
 import SwiftUI
 
 public enum AboutMeApp {
-    case eval, betterYouTube, bmsPilot
+    case eval, betterYouTube, bmsPilot, refine
 
     fileprivate var name: String {
         switch self {
         case .eval: "Eval"
         case .betterYouTube: "Better YouTube"
         case .bmsPilot: "BMS Pilot"
+        case .refine: "Refine"
         }
     }
 }
@@ -125,12 +126,14 @@ public struct AboutMeView<Feedback: View>: View {
                         icon: "EvalAppIcon"
                     )
                 }
-                otherApp(
-                    "Refine",
-                    description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
-                    destination: URL(string: "https://github.com/atomtoto/Refine")!,
-                    icon: "RefineAppIcon"
-                )
+                if app != .refine {
+                    otherApp(
+                        "Refine",
+                        description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
+                        destination: URL(string: "https://github.com/atomtoto/Refine")!,
+                        icon: "RefineAppIcon"
+                    )
+                }
             } header: {
                 Text(localized("My other apps"))
             }
