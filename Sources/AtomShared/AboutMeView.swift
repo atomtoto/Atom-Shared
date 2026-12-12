@@ -66,6 +66,12 @@ public struct AboutMeView<Feedback: View>: View {
             }
 
             Section(localized("Find me online")) {
+                Link(destination: URL(string: "https://www.instagram.com/atom_2jong/")!) {
+                    Label("Instagram · @atom_2jong", systemImage: "arrow.up.forward.circle")
+                }
+                Link(destination: URL(string: "https://x.com/atom_2jong")!) {
+                    Label("Twitter · @atom_2jong", systemImage: "arrow.up.forward.circle")
+                }
                 Link(destination: URL(string: "https://github.com/atomtoto")!) {
                     Label {
                         Text("GitHub · atomtoto")
@@ -75,12 +81,6 @@ public struct AboutMeView<Feedback: View>: View {
                             .scaledToFit()
                             .frame(width: 18, height: 18)
                     }
-                }
-                Link(destination: URL(string: "https://www.instagram.com/atom_2jong/")!) {
-                    Label("Instagram · @atom_2jong", systemImage: "arrow.up.forward.circle")
-                }
-                Link(destination: URL(string: "https://x.com/atom_2jong")!) {
-                    Label("Twitter · @atom_2jong", systemImage: "arrow.up.forward.circle")
                 }
                 LinkPreview(destination: PortfolioLink.destination(locale: locale), title: localized("Portfolio"))
                     .padding(.top, 4)
