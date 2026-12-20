@@ -60,17 +60,20 @@ public struct FeedbackView: View {
             }
 
             Section {
-                Button {
-                    open(FeedbackLinks.githubIssue(repository: destination.githubRepository, message: model.message))
-                } label: {
-                    Label(localized("Open a GitHub Issue"), systemImage: "arrow.up.right.square")
-                }
-                .disabled(githubIssueURL == nil || model.isSending)
+                // Opening an issue on a private repository only leads to a page not found.
+                if destination.githubRepositoryIsPublic {
+                    Button {
+                        open(FeedbackLinks.githubIssue(repository: destination.githubRepository, message: model.message))
+                    } label: {
+                        Label(localized("Open a GitHub Issue"), systemImage: "arrow.up.right.square")
+                    }
+                    .disabled(githubIssueURL == nil || model.isSending)
 
-                if githubIssueURL == nil {
-                    Text(localized("Could not prepare the GitHub link for this message."))
-                        .font(.footnote)
-                        .foregroundStyle(.secondary)
+                    if githubIssueURL == nil {
+                        Text(localized("Could not prepare the GitHub link for this message."))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Button {
@@ -92,9 +95,9 @@ public struct FeedbackView: View {
             } header: {
                 Text(localized("Other ways to send feedback"))
             } footer: {
-                Text(destination.githubRepositoryIsPublic
-                     ? localized("You can also open an issue on the app's public GitHub repository.")
-                     : localized("The GitHub repository is private, so you need access to open an issue."))
+                if destination.githubRepositoryIsPublic {
+                    Text(localized("You can also open an issue on the app's public GitHub repository."))
+                }
             }
         }
         .navigationTitle(localized("Feedback"))

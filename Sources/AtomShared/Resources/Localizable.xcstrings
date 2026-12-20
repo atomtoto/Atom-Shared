@@ -34,13 +34,13 @@
         }
       }
     },
-    "An unofficial YouTube app with native playback controls, playlists and offline downloads." : {
+    "An unofficial YouTube app with native playback controls and playlists." : {
       "extractionState" : "manual",
       "localizations" : {
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Un client YouTube indépendant avec des commandes de lecture natives, des playlists et des téléchargements hors ligne."
+            "value" : "Un client YouTube indépendant avec des commandes de lecture natives et des playlists."
           }
         }
       }
@@ -349,17 +349,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "L'adresse e-mail de contact n'est pas encore configurée."
-          }
-        }
-      }
-    },
-    "The GitHub repository is private, so you need access to open an issue." : {
-      "extractionState" : "manual",
-      "localizations" : {
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le dépôt GitHub est privé : il faut y avoir accès pour ouvrir une issue."
           }
         }
       }

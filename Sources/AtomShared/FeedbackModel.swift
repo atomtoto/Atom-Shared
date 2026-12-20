@@ -14,8 +14,8 @@ public struct FeedbackDestination: Sendable {
     public let githubRepository: String
     /// The subject of the fallback email, e.g. `"Eval feedback"`.
     public let emailSubject: String
-    /// Whether the GitHub repository is public. A private one needs access to
-    /// open an issue, and the footer says so.
+    /// Whether the GitHub repository is public. The form only offers to open an
+    /// issue on a public one.
     public let githubRepositoryIsPublic: Bool
 
     public init(

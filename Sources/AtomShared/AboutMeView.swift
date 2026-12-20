@@ -105,7 +105,7 @@ public struct AboutMeView<Feedback: View>: View {
                 if app != .betterYouTube {
                     otherApp(
                         "Better YouTube",
-                        description: "An unofficial YouTube app with native playback controls, playlists and offline downloads.",
+                        description: "An unofficial YouTube app with native playback controls and playlists.",
                         destination: URL(string: "https://github.com/atomtoto/Better-YouTube")!,
                         icon: "BetterYouTubeAppIcon"
                     )
@@ -114,7 +114,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "BMS Pilot",
                         description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
-                        destination: URL(string: "https://github.com/atomtoto/BMS-Pilot")!,
+                        destination: URL(string: "https://atomtoto.github.io/BMS-Pilot/support.html")!,
                         icon: "BMSPilotAppIcon"
                     )
                 }
