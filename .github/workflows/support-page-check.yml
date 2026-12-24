@@ -1,7 +1,7 @@
 name: Support page (temporary check)
 
-# Runs the two apps' tests with the support page and without it, on GitHub's Mac: what fails on both sides doesn't come
-# from the page. It publishes nothing, runs for this branch only, and is removed once the page is checked.
+# Runs the two apps' tests on the iPhone simulator several times, with the support page and without it: Better YouTube's
+# froze once with the page. It publishes nothing, runs for this branch only, and is removed once the page is checked.
 
 on:
   push:
@@ -21,21 +21,21 @@ env:
 
 jobs:
   tests:
-    name: ${{ matrix.app }} ${{ matrix.device }} ${{ matrix.side }}
+    name: ${{ matrix.app }} ${{ matrix.side }} ${{ matrix.job }}
     runs-on: xcode-27
-    timeout-minutes: 45
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        app: [Better-YouTube, Refine]
-        device: [mac, iphone]
-        side: [main, page]
-        exclude:
-          # Seen in the first check: the tests freeze on the simulator.
-          - {app: Better-YouTube, device: iphone, side: page}
+        include:
+          - {app: Better-YouTube, side: page, job: a, times: 5}
+          - {app: Better-YouTube, side: page, job: b, times: 5}
+          - {app: Better-YouTube, side: main, job: a, times: 5}
+          - {app: Refine, side: page, job: a, times: 2}
+          - {app: Refine, side: main, job: a, times: 2}
     env:
       APP: ${{ matrix.app }}
-      DEVICE: ${{ matrix.device }}
+      TIMES: ${{ matrix.times }}
       SIDE: ${{ matrix.side }}
     steps:
       - name: Get the app, and Atom-Shared with the version it asks for
@@ -66,37 +66,35 @@ jobs:
           git -C Atom-Shared.git rev-parse --quiet --verify "refs/tags/$version" \
               || git -C Atom-Shared.git tag "$version" "$revision"
           git config --global "url.file://$RUNNER_TEMP/Atom-Shared.git.insteadOf" https://github.com/atomtoto/Atom-Shared.git
-          # The keychain needs a provisioning profile, which this Mac doesn't have; only in this copy.
-          if [ "$APP-$DEVICE" = Better-YouTube-mac ]; then
-              /usr/libexec/PlistBuddy -c 'Delete :keychain-access-groups' \
-                  app/BetterYouTube/BetterYouTube/BetterYouTube-macOS-PersonalTeam.entitlements
-          fi
           {
               echo "PROJECT=$RUNNER_TEMP/$project"
               echo "SCHEME=$scheme"
           } >> "$GITHUB_ENV"
 
-      - name: Choose where the tests run
+      - name: Choose an iPhone
         run: |
           set -euo pipefail
-          if [ "$DEVICE" = mac ]; then
-              echo "DESTINATION=platform=macOS,arch=arm64" >> "$GITHUB_ENV"
-          else
-              xcrun simctl list devices available -j | python3 -c '
+          xcrun simctl list devices available -j | python3 -c '
           import json, sys
           phones = [d for runtime, devices in sorted(json.load(sys.stdin)["devices"].items(), reverse=True)
                     if "iOS-27" in runtime for d in devices if d["name"].startswith("iPhone")]
           phone = next((d for d in phones if d["name"] == "iPhone 18 Pro"), phones[0])
-          print("DESTINATION=id=" + phone["udid"])' >> "$GITHUB_ENV"
-          fi
+          print("PHONE=" + phone["udid"])' >> "$GITHUB_ENV"
+
+      - name: Build
+        run: |
+          xcodebuild build-for-testing -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
+              -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" -destination "id=$PHONE" \
+              CODE_SIGN_IDENTITY=- ENABLE_INCOMING_NETWORK_CONNECTIONS=YES
 
       - name: Test
         run: |
           set +e
           set -uo pipefail
           failed=0
-          signing=(CODE_SIGN_IDENTITY=-)
-          [ "$DEVICE" = mac ] && signing+=(CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=)
+          # Refine has a test that reads a sentence in French.
+          language=()
+          [ "$APP" = Refine ] && language=(-testLanguage fr -testRegion FR)
 
           # Stops the tests when they freeze, and says where.
           limited() {
@@ -108,11 +106,11 @@ jobs:
                   sleep $((minutes * 60)) > /dev/null 2>&1
                   for process in $(pgrep -x "$SCHEME"); do
                       sudo sample "$process" 2 -file "$RUNNER_TEMP/sample.txt" > /dev/null 2>&1
-                      echo "RESULT frozen after $minutes minutes, here is what process $process does:"
-                      sed -n '/^Call graph/,/^Total number/p' "$RUNNER_TEMP/sample.txt" | cut -c1-200 | head -n 250
+                      echo "FROZEN after $minutes minutes, here is what process $process does:"
+                      sed -n '/^Call graph/,/^Total number/p' "$RUNNER_TEMP/sample.txt" | cut -c1-220 | head -n 400
                   done
                   kill "$tests"
-              ) &
+              ) 2> /dev/null &
               local watchdog=$!
               wait "$tests" || status=$?
               pkill -P "$watchdog"
@@ -120,16 +118,12 @@ jobs:
               return "$status"
           }
 
-          # check <name> <minutes> <options…>
-          check() {
-              local name="$1" minutes="$2"
-              shift 2
-              limited "$minutes" xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-                  -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" \
-                  -destination "$DESTINATION" -resultBundlePath "$RUNNER_TEMP/$name.xcresult" \
-                  "${signing[@]}" "$@" || failed=1
-              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/$name.xcresult" > "$RUNNER_TEMP/$name.json"
-              python3 - "$name" "$RUNNER_TEMP/$name.json" <<'PY'
+          for n in $(seq "$TIMES"); do
+              limited 10 xcodebuild test-without-building -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
+                  -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" -destination "id=$PHONE" \
+                  -resultBundlePath "$RUNNER_TEMP/$n.xcresult" ${language[@]+"${language[@]}"} || failed=1
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/$n.xcresult" > "$RUNNER_TEMP/$n.json"
+              python3 - "$n" "$RUNNER_TEMP/$n.json" <<'PY'
           import json, sys
           name, path = sys.argv[1:]
           try:
@@ -137,21 +131,11 @@ jobs:
           except ValueError:
               sys.exit(f"RESULT {name}: none")
           print(f"RESULT {name}: {summary['totalTestCount']} tests, {summary['passedTests']} passed, "
-                f"{summary['failedTests']} failed, {summary['skippedTests']} skipped")
+                f"{summary['failedTests']} failed, {summary['skippedTests']} skipped, "
+                f"{summary.get('finishTime', 0) - summary.get('startTime', 0):.0f} s")
           for failure in summary["testFailures"]:
               print("RESULT   ✘", failure["testIdentifierString"], "|", failure["failureText"][:240].replace("\n", " "))
           PY
-          }
-
-          case "$APP-$DEVICE" in
-              Better-YouTube-mac) check all 25 ENABLE_INCOMING_NETWORK_CONNECTIONS=YES ;;
-              Better-YouTube-iphone) check all 20 ENABLE_INCOMING_NETWORK_CONNECTIONS=YES ;;
-              Refine-mac) check all 25 ;;
-              Refine-iphone)
-                  # The two suites that failed in the first check, in English as this Mac is, then in French.
-                  suites=(-only-testing:RefineTests/TagTests -only-testing:RefineTests/StereoWidenerTests)
-                  check english 20 "${suites[@]}"
-                  check french 12 "${suites[@]}" -testLanguage fr -testRegion FR
-                  ;;
-          esac
+              xcrun simctl shutdown all
+          done
           exit "$failed"
