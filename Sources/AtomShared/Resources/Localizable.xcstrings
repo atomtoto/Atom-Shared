@@ -111,6 +111,17 @@
         }
       }
     },
+    "Donate on Ko-fi" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire un don sur Ko-fi"
+          }
+        }
+      }
+    },
     "Email address (optional)" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -177,6 +188,17 @@
         }
       }
     },
+    "I'm a student and I make this app on my own. If you like it, here's how you can help." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je suis étudiant et je développe cette app seul. Si elle vous plaît, voici comment m'aider."
+          }
+        }
+      }
+    },
     "I'm an INSA Lyon student and the person behind %@ and One BMS. One student, a few projects, and a lot of batteries to understand!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -195,6 +217,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Je suis étudiant à l'INSA Lyon et la personne derrière %@."
+          }
+        }
+      }
+    },
+    "It's free, and it helps other people find the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "C'est gratuit, et cela aide d'autres personnes à découvrir l'app."
+          }
+        }
+      }
+    },
+    "Ko-fi opens in your browser, where you choose the amount. A donation is a gift: it unlocks nothing in the app." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ko-fi s'ouvre dans votre navigateur, où vous choisissez le montant. Un don est un cadeau : il ne débloque rien dans l'app."
           }
         }
       }
@@ -331,6 +375,50 @@
         }
       }
     },
+    "Share %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partager %@"
+          }
+        }
+      }
+    },
+    "Spread the word" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faire connaître l'app"
+          }
+        }
+      }
+    },
+    "Star it on GitHub" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mettre une étoile sur GitHub"
+          }
+        }
+      }
+    },
+    "Support %@" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Soutenir %@"
+          }
+        }
+      }
+    },
     "Thanks for giving %@ a try. A bug report, an idea, or a few kind words are always welcome!" : {
       "extractionState" : "manual",
       "localizations" : {
@@ -338,6 +426,17 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Merci d’essayer %@. Un rapport de bug, une idée ou quelques mots gentils sont toujours les bienvenus !"
+          }
+        }
+      }
+    },
+    "Thanks for using %@!" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci d'utiliser %@ !"
           }
         }
       }

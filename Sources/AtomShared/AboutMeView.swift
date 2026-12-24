@@ -3,13 +3,29 @@ import SwiftUI
 public enum AboutMeApp {
     case eval, betterYouTube, bmsPilot, refine
 
-    fileprivate var name: String {
+    var name: String {
         switch self {
         case .eval: "Eval"
         case .betterYouTube: "Better YouTube"
         case .bmsPilot: "BMS Pilot"
         case .refine: "Refine"
         }
+    }
+
+    /// The app's GitHub repository; `nil` when it is private, as opening it
+    /// only leads to a page not found.
+    var repository: URL? {
+        switch self {
+        case .eval: URL(string: "https://github.com/atomtoto/Eval")
+        case .betterYouTube: URL(string: "https://github.com/atomtoto/Better-YouTube")
+        case .bmsPilot: nil
+        case .refine: URL(string: "https://github.com/atomtoto/Refine")
+        }
+    }
+
+    /// The page that presents the app to someone who doesn't have it.
+    var page: URL {
+        repository ?? URL(string: "https://atomtoto.github.io/BMS-Pilot/support.html")!
     }
 }
 
@@ -106,7 +122,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "Better YouTube",
                         description: "An unofficial YouTube app with native playback controls and playlists.",
-                        destination: URL(string: "https://github.com/atomtoto/Better-YouTube")!,
+                        destination: AboutMeApp.betterYouTube.page,
                         icon: "BetterYouTubeAppIcon"
                     )
                 }
@@ -114,7 +130,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "BMS Pilot",
                         description: "Monitor cell voltages, temperatures, and battery status over Bluetooth.",
-                        destination: URL(string: "https://atomtoto.github.io/BMS-Pilot/support.html")!,
+                        destination: AboutMeApp.bmsPilot.page,
                         icon: "BMSPilotAppIcon"
                     )
                 }
@@ -122,7 +138,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "Eval",
                         description: "A calculator for formulas, variables and units, with live results and equation solving.",
-                        destination: URL(string: "https://github.com/atomtoto/Eval")!,
+                        destination: AboutMeApp.eval.page,
                         icon: "EvalAppIcon"
                     )
                 }
@@ -130,7 +146,7 @@ public struct AboutMeView<Feedback: View>: View {
                     otherApp(
                         "Refine",
                         description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
-                        destination: URL(string: "https://github.com/atomtoto/Refine")!,
+                        destination: AboutMeApp.refine.page,
                         icon: "RefineAppIcon"
                     )
                 }
