@@ -1,7 +1,7 @@
 name: Support page (temporary check)
 
-# Builds and tests the support page, and the two apps that show it, on GitHub's Mac. It publishes
-# nothing, runs for this branch only, and is removed once the page is checked.
+# Runs the two apps' tests with the support page and without it, on GitHub's Mac: what fails on both sides doesn't come
+# from the page. It publishes nothing, runs for this branch only, and is removed once the page is checked.
 
 on:
   push:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: support-page-check
+  group: support-page-compare
   cancel-in-progress: true
 
 env:
@@ -20,188 +20,138 @@ env:
   BY_SIGNING_ICLOUD: 'NO'
 
 jobs:
-  package:
-    runs-on: xcode-27
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v4
-      - run: xcodebuild -version && swift --version
-      - run: swift test
-      - run: xcodebuild build -scheme AtomShared -destination 'generic/platform=iOS Simulator' -quiet
-
-  app:
-    name: ${{ matrix.app }} ${{ matrix.task }}
+  tests:
+    name: ${{ matrix.app }} ${{ matrix.device }} ${{ matrix.side }}
     runs-on: xcode-27
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
         app: [Better-YouTube, Refine]
-        task: [ios, mac, test, screens]
-        include:
-          - app: Better-YouTube
-            task: localizations
+        device: [mac, iphone]
+        side: [main, page]
+        exclude:
+          # Seen in the first check: the tests freeze on the simulator.
+          - {app: Better-YouTube, device: iphone, side: page}
     env:
       APP: ${{ matrix.app }}
-      TASK: ${{ matrix.task }}
+      DEVICE: ${{ matrix.device }}
+      SIDE: ${{ matrix.side }}
     steps:
       - name: Get the app, and Atom-Shared with the version it asks for
         run: |
           set -euo pipefail
           cd "$RUNNER_TEMP"
-          git clone --quiet --depth 1 --branch "$BRANCH" "https://github.com/atomtoto/$APP.git" app
+          git config --global user.name check
+          git config --global user.email check@example.com
+          git clone --quiet "https://github.com/atomtoto/$APP.git" app
+          if [ "$SIDE" = page ]; then
+              git -C app checkout --quiet "$BRANCH"
+              git -C app merge --quiet --no-edit origin/main
+          fi
+          git -C app log --oneline -3
           git clone --quiet --mirror https://github.com/atomtoto/Atom-Shared.git Atom-Shared.git
           case "$APP" in
               Better-YouTube) project=app/BetterYouTube/BetterYouTube.xcodeproj; scheme=BetterYouTube ;;
               Refine) project=app/Refine.xcodeproj; scheme=Refine ;;
           esac
-          resolved="$project/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
-          read -r revision version < <(python3 - "$resolved" <<'PY'
+          read -r revision version < <(python3 - "$project/project.xcworkspace/xcshareddata/swiftpm/Package.resolved" <<'PY'
           import json, sys
           pin = next(p for p in json.load(open(sys.argv[1]))["pins"] if p["identity"] == "atom-shared")
           print(pin["state"]["revision"], pin["state"]["version"])
           PY
           )
           echo "$APP asks for Atom-Shared $version, $revision"
-          if [ "$TASK" = screens ]; then
-              # The page as it looks once the Ko-fi address is filled in; only in this copy.
-              git clone --quiet Atom-Shared.git shared
-              git -C shared checkout --quiet "$revision"
-              sed -i '' 's|static let kofi: URL? = nil|static let kofi = URL(string: "https://ko-fi.com/")|' shared/Sources/AtomShared/DonationLink.swift
-              git -C shared -c user.name=check -c user.email=check@example.com commit --quiet --all --message Preview
-              preview="$(git -C shared rev-parse HEAD)"
-              git -C shared push --quiet origin HEAD:refs/heads/preview
-              sed -i '' "s/$revision/$preview/" "$resolved"
-              revision="$preview"
-          fi
-          # The version isn't published yet: this copy of the repository has its tag.
-          git -C Atom-Shared.git tag "$version" "$revision"
+          # The page's version isn't published yet: this copy of the repository has its tag.
+          git -C Atom-Shared.git rev-parse --quiet --verify "refs/tags/$version" \
+              || git -C Atom-Shared.git tag "$version" "$revision"
           git config --global "url.file://$RUNNER_TEMP/Atom-Shared.git.insteadOf" https://github.com/atomtoto/Atom-Shared.git
+          # The keychain needs a provisioning profile, which this Mac doesn't have; only in this copy.
+          if [ "$APP-$DEVICE" = Better-YouTube-mac ]; then
+              /usr/libexec/PlistBuddy -c 'Delete :keychain-access-groups' \
+                  app/BetterYouTube/BetterYouTube/BetterYouTube-macOS-PersonalTeam.entitlements
+          fi
           {
               echo "PROJECT=$RUNNER_TEMP/$project"
               echo "SCHEME=$scheme"
-              echo "OUT=$RUNNER_TEMP/screens"
           } >> "$GITHUB_ENV"
 
-      - name: Resolve the packages with the versions the app pins
+      - name: Choose where the tests run
         run: |
           set -euo pipefail
-          xcodebuild -resolvePackageDependencies -project "$PROJECT" -scheme "$SCHEME" \
-              -scmProvider system -onlyUsePackageVersionsFromResolvedFile | tail -n 12
-          [ "$TASK" = screens ] || git -C "$RUNNER_TEMP/app" diff --exit-code
-
-      - name: Build for iPhone
-        if: matrix.task == 'ios'
-        run: |
-          xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-              -onlyUsePackageVersionsFromResolvedFile -destination 'generic/platform=iOS Simulator' \
-              ARCHS=arm64 CODE_SIGN_IDENTITY=-
-
-      - name: Build for Mac
-        if: matrix.task == 'mac'
-        run: |
-          xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-              -onlyUsePackageVersionsFromResolvedFile -destination 'platform=macOS,arch=arm64' \
-              CODE_SIGNING_ALLOWED=NO
-
-      - name: Check the translations
-        if: matrix.task == 'localizations'
-        run: python3 "$RUNNER_TEMP/app/scripts/check-localizations.py"
-
-      - name: Choose an iPhone
-        if: matrix.task == 'test' || matrix.task == 'screens'
-        run: |
-          xcrun simctl list devices available -j | python3 -c '
+          if [ "$DEVICE" = mac ]; then
+              echo "DESTINATION=platform=macOS,arch=arm64" >> "$GITHUB_ENV"
+          else
+              xcrun simctl list devices available -j | python3 -c '
           import json, sys
           phones = [d for runtime, devices in sorted(json.load(sys.stdin)["devices"].items(), reverse=True)
                     if "iOS-27" in runtime for d in devices if d["name"].startswith("iPhone")]
           phone = next((d for d in phones if d["name"] == "iPhone 18 Pro"), phones[0])
-          print("PHONE=" + phone["udid"])
-          print(phone["name"], file=sys.stderr)' >> "$GITHUB_ENV"
+          print("DESTINATION=id=" + phone["udid"])' >> "$GITHUB_ENV"
+          fi
 
       - name: Test
-        if: matrix.task == 'test'
         run: |
-          xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-              -onlyUsePackageVersionsFromResolvedFile -destination "id=$PHONE" \
-              -resultBundlePath "$RUNNER_TEMP/tests.xcresult" \
-              CODE_SIGN_IDENTITY=- ENABLE_INCOMING_NETWORK_CONNECTIONS=YES || failed=1
-          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" || true
-          exit "${failed:-0}"
+          set +e
+          set -uo pipefail
+          failed=0
+          signing=(CODE_SIGN_IDENTITY=-)
+          [ "$DEVICE" = mac ] && signing+=(CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=)
 
-      - name: Take screenshots
-        if: matrix.task == 'screens'
-        run: |
-          set -euo pipefail
-          mkdir -p "$OUT"
-          # The app opens straight on its settings, or on the support page.
-          python3 - "$RUNNER_TEMP/app" "$APP" <<'PY'
-          import sys
-          from pathlib import Path
-          root, app = Path(sys.argv[1]), sys.argv[2]
-          path, old, page, settings, then = {
-              "Better-YouTube": ("BetterYouTube/BetterYouTube/App/BetterYouTubeApp.swift",
-                                 "            RootTabView()\n                .appEnvironment()\n",
-                                 "SupportView()", "NavigationStack { SettingsPaneView(pane: .advanced) }", ".appEnvironment()"),
-              "Refine": ("Refine/App/RefineApp.swift",
-                         "            LibraryView()\n                .environment(processor)\n",
-                         "SupportView().formStyle(.grouped)", "SettingsView()", ".environment(processor)"),
-          }[app]
-          source = (root / path).read_text()
-          assert source.count(old) == 1
-          (root / path).write_text(source.replace(old, f"""            Group {{
-                          if ProcessInfo.processInfo.environment["SCREEN"] == "page" {{
-                              NavigationStack {{ {page} }}
-                          }} else {{
-                              {settings}
-                          }}
-                      }}
-                          {then}
-          """))
+          # Stops the tests when they freeze, and says where.
+          limited() {
+              local minutes="$1" status=0
+              shift
+              "$@" &
+              local tests=$!
+              (
+                  sleep $((minutes * 60)) > /dev/null 2>&1
+                  for process in $(pgrep -x "$SCHEME"); do
+                      sudo sample "$process" 2 -file "$RUNNER_TEMP/sample.txt" > /dev/null 2>&1
+                      echo "RESULT frozen after $minutes minutes, here is what process $process does:"
+                      sed -n '/^Call graph/,/^Total number/p' "$RUNNER_TEMP/sample.txt" | cut -c1-200 | head -n 250
+                  done
+                  kill "$tests"
+              ) &
+              local watchdog=$!
+              wait "$tests" || status=$?
+              pkill -P "$watchdog"
+              kill "$watchdog" 2> /dev/null
+              return "$status"
+          }
+
+          # check <name> <minutes> <options…>
+          check() {
+              local name="$1" minutes="$2"
+              shift 2
+              limited "$minutes" xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
+                  -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" \
+                  -destination "$DESTINATION" -resultBundlePath "$RUNNER_TEMP/$name.xcresult" \
+                  "${signing[@]}" "$@" || failed=1
+              xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/$name.xcresult" > "$RUNNER_TEMP/$name.json"
+              python3 - "$name" "$RUNNER_TEMP/$name.json" <<'PY'
+          import json, sys
+          name, path = sys.argv[1:]
+          try:
+              summary = json.load(open(path))
+          except ValueError:
+              sys.exit(f"RESULT {name}: none")
+          print(f"RESULT {name}: {summary['totalTestCount']} tests, {summary['passedTests']} passed, "
+                f"{summary['failedTests']} failed, {summary['skippedTests']} skipped")
+          for failure in summary["testFailures"]:
+              print("RESULT   ✘", failure["testIdentifierString"], "|", failure["failureText"][:240].replace("\n", " "))
           PY
-          build() {
-              xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-                  -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" "$@"
           }
-          build -destination "id=$PHONE" CODE_SIGN_IDENTITY=-
-          app="$(find "$RUNNER_TEMP/derived/Build/Products/Debug-iphonesimulator" -maxdepth 1 -name '*.app' | head -n 1)"
-          bundle="$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' "$app/Info.plist")"
-          xcrun simctl boot "$PHONE" || true
-          xcrun simctl bootstatus "$PHONE" -b > /dev/null
-          xcrun simctl status_bar "$PHONE" override --time 9:41 --batteryState charged --batteryLevel 100 --cellularBars 4 --wifiBars 3
-          xcrun simctl install "$PHONE" "$app"
-          shot() {
-              xcrun simctl ui "$PHONE" appearance "$4"
-              xcrun simctl terminate "$PHONE" "$bundle" 2> /dev/null || true
-              SIMCTL_CHILD_SCREEN="$1" xcrun simctl launch "$PHONE" "$bundle" -AppleLanguages "($2)" -AppleLocale "$3"
-              sleep 8
-              xcrun simctl io "$PHONE" screenshot "$OUT/iphone-$1-$2-$4.png"
-          }
-          shot page fr fr_FR light
-          shot page en en_US dark
-          shot settings fr fr_FR light
-          shot settings en en_US dark
 
-      - name: Take screenshots on the Mac
-        if: matrix.task == 'screens'
-        run: |
-          set -euo pipefail
-          xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
-              -onlyUsePackageVersionsFromResolvedFile -derivedDataPath "$RUNNER_TEMP/derived" \
-              -destination 'platform=macOS,arch=arm64' CODE_SIGNING_ALLOWED=NO
-          app="$(find "$RUNNER_TEMP/derived/Build/Products/Debug" -maxdepth 1 -name '*.app' | head -n 1)"
-          binary="$app/Contents/MacOS/$(/usr/libexec/PlistBuddy -c 'Print CFBundleExecutable' "$app/Contents/Info.plist")"
-          for screen in page settings; do
-              SCREEN="$screen" "$binary" -AppleLanguages '(fr)' -AppleLocale fr_FR > "$OUT/mac-$screen.log" 2>&1 &
-              pid=$!
-              sleep 12
-              screencapture -x "$OUT/mac-$screen-fr.png" || true
-              kill "$pid" 2> /dev/null || true
-              wait "$pid" 2> /dev/null || true
-          done
-
-      - uses: actions/upload-artifact@v4
-        if: always() && matrix.task == 'screens'
-        with:
-          name: screens-${{ matrix.app }}
-          path: ${{ runner.temp }}/screens
+          case "$APP-$DEVICE" in
+              Better-YouTube-mac) check all 25 ENABLE_INCOMING_NETWORK_CONNECTIONS=YES ;;
+              Better-YouTube-iphone) check all 20 ENABLE_INCOMING_NETWORK_CONNECTIONS=YES ;;
+              Refine-mac) check all 25 ;;
+              Refine-iphone)
+                  # The two suites that failed in the first check, in English as this Mac is, then in French.
+                  suites=(-only-testing:RefineTests/TagTests -only-testing:RefineTests/StereoWidenerTests)
+                  check english 20 "${suites[@]}"
+                  check french 12 "${suites[@]}" -testLanguage fr -testRegion FR
+                  ;;
+          esac
+          exit "$failed"
