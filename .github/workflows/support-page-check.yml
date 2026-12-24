@@ -1,0 +1,109 @@
+name: Support page (temporary check)
+
+# Tests the support page and the two apps on GitHub's Mac before the page is published and, run again, once it is. It
+# publishes nothing itself, runs for this branch only, and is removed once the page is checked.
+
+on:
+  push:
+    branches: [claude/optimistic-wozniak-vi47wv]
+
+permissions:
+  contents: read
+
+env:
+  BRANCH: claude/optimistic-wozniak-vi47wv
+  # Better YouTube's builds here are not signed for iCloud.
+  BY_SIGNING_ICLOUD: 'NO'
+
+jobs:
+  package:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: swift test
+      - run: xcodebuild build -scheme AtomShared -destination 'generic/platform=iOS Simulator' -quiet
+
+  app:
+    name: ${{ matrix.app }} ${{ matrix.device }}
+    runs-on: xcode-27
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [Better-YouTube, Refine]
+        device: [iphone, mac]
+    env:
+      APP: ${{ matrix.app }}
+    steps:
+      - name: Get the app
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          git config --global user.name check
+          git config --global user.email check@example.com
+          git clone --quiet "https://github.com/atomtoto/$APP.git" app
+          case "$APP" in
+              Better-YouTube) project=app/BetterYouTube/BetterYouTube.xcodeproj; scheme=BetterYouTube ;;
+              Refine) project=app/Refine.xcodeproj; scheme=Refine ;;
+          esac
+          resolved="$project/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
+          if grep -q '"version" : "1.0.16"' "$resolved"; then
+              echo "RESULT $APP: main, as published"
+          else
+              echo "RESULT $APP: the branch merged with main, before publication"
+              git -C app checkout --quiet "$BRANCH"
+              git -C app merge --quiet --no-edit origin/main
+              # The version doesn't exist yet: this copy of Atom-Shared has it, on the commit being checked.
+              git clone --quiet --mirror https://github.com/atomtoto/Atom-Shared.git Atom-Shared.git
+              git -C Atom-Shared.git tag 1.0.16 "$GITHUB_SHA"
+              git config --global "url.file://$RUNNER_TEMP/Atom-Shared.git.insteadOf" https://github.com/atomtoto/Atom-Shared.git
+              sed -i '' "s/054bda9511f3ba319a822a048b1ccdfb443e87ff/$GITHUB_SHA/" "$resolved"
+          fi
+          git -C app log --oneline -2
+          grep -A 7 '"atom-shared"' "$resolved"
+          {
+              echo "PROJECT=$RUNNER_TEMP/$project"
+              echo "SCHEME=$scheme"
+          } >> "$GITHUB_ENV"
+
+      - name: Build for iPhone
+        if: matrix.device == 'iphone'
+        run: |
+          xcodebuild build -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
+              -onlyUsePackageVersionsFromResolvedFile -destination 'generic/platform=iOS Simulator' \
+              ARCHS=arm64 CODE_SIGN_IDENTITY=-
+          echo "RESULT $APP builds for iPhone"
+
+      - name: Test on the Mac
+        if: matrix.device == 'mac'
+        run: |
+          set +e
+          options=(CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual DEVELOPMENT_TEAM=)
+          if [ "$APP" = Refine ]; then
+              # A test reads a sentence in French.
+              options+=(-testLanguage fr -testRegion FR)
+              known='VoiceTests/levelIsAShareOfTheVoice()'
+          else
+              # The keychain needs a provisioning profile, which this Mac doesn't have; only in this copy.
+              /usr/libexec/PlistBuddy -c 'Delete :keychain-access-groups' \
+                  "$RUNNER_TEMP/app/BetterYouTube/BetterYouTube/BetterYouTube-macOS-PersonalTeam.entitlements"
+              options+=(ENABLE_INCOMING_NETWORK_CONNECTIONS=YES)
+              known='KeychainTests/roundTrip()'
+          fi
+          xcodebuild test -project "$PROJECT" -scheme "$SCHEME" -scmProvider system -quiet \
+              -onlyUsePackageVersionsFromResolvedFile -destination 'platform=macOS,arch=arm64' \
+              -resultBundlePath "$RUNNER_TEMP/tests.xcresult" "${options[@]}"
+          xcrun xcresulttool get test-results summary --path "$RUNNER_TEMP/tests.xcresult" > "$RUNNER_TEMP/tests.json"
+          # Passes when nothing fails but the test that already fails here without the page.
+          python3 - "$APP" "$known" "$RUNNER_TEMP/tests.json" <<'PY'
+          import json, sys
+          app, known, path = sys.argv[1:]
+          summary = json.load(open(path))
+          failures = summary["testFailures"]
+          print(f"RESULT {app} on the Mac: {summary['totalTestCount']} tests, {summary['passedTests']} passed, "
+                f"{summary['failedTests']} failed, {summary['skippedTests']} skipped")
+          for failure in failures:
+              print("RESULT   ✘", failure["testIdentifierString"], "|", failure["failureText"][:200].replace("\n", " "))
+          sys.exit(summary["passedTests"] == 0 or any(f["testIdentifierString"] != known for f in failures))
+          PY
