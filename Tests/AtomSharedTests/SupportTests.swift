@@ -13,10 +13,9 @@ struct SupportTests {
 
     @Test("The donation link is a Ko-fi page")
     func donationLink() {
-        guard let page = DonationLink.kofi else { return }
-        #expect(page.scheme == "https")
-        #expect(page.host() == "ko-fi.com")
-        #expect(page.pathComponents.count == 2)
+        #expect(DonationLink.kofi.scheme == "https")
+        #expect(DonationLink.kofi.host() == "ko-fi.com")
+        #expect(DonationLink.kofi.pathComponents.count == 2)
     }
 
     @Test("Only a public repository is offered, and every app has a page to share")

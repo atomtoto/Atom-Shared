@@ -1,8 +1,8 @@
 # AtomShared
 
-AtomShared provides the SwiftUI About Me page, feedback form and support page. It includes English and French strings and the
-About Me images. Each app supplies its own `FeedbackDestination` and applies
-its own settings-page styling.
+AtomShared provides the SwiftUI About Me page, feedback form and support page. It
+includes English and French strings and the About Me images. Each app supplies
+its own `FeedbackDestination` and applies its own settings-page styling.
 
 The support page offers a donation only in apps that set
 `acceptsDonations: true`. Leave it off on the App Store, which only accepts tips
