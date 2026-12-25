@@ -1,0 +1,9 @@
+name: App Store Connect tool
+description: Puts appstore.py on the PATH of the steps that follow. They give it its key in ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY.
+runs:
+  using: composite
+  steps:
+    - run: echo "$GITHUB_ACTION_PATH" >> "$GITHUB_PATH"
+      shell: bash
+      env:
+        GITHUB_ACTION_PATH: ${{ github.action_path }}

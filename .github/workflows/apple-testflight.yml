@@ -1,0 +1,101 @@
+name: Apple TestFlight
+
+# An app's TestFlight workflow: has Xcode Cloud build it (apple-build.yml), then writes What to Test
+# and hands the builds to the testers (README.md → Releases).
+
+on:
+  workflow_call:
+    inputs:
+      bundle_id:
+        type: string
+        required: true
+      mac:
+        description: Xcode Cloud archives the Mac app too
+        type: boolean
+        default: false
+      bump:
+        description: Which part of the last version goes up (patch, minor or major)
+        type: string
+        default: minor
+      three_part_version:
+        description: Always 1.7.0, never 1.7
+        type: boolean
+        default: false
+      testers:
+        description: internal, external for both, or "external, latest build" to only hand out the newest builds
+        type: string
+        default: internal
+      what_to_test:
+        description: What to Test (empty for the commits since the last release)
+        type: string
+        default: ''
+      internal_groups:
+        description: The internal TestFlight groups, comma-separated (all of them by default)
+        type: string
+        default: ''
+      external_groups:
+        description: The external TestFlight groups, comma-separated (the only one by default)
+        type: string
+        default: ''
+    secrets:
+      key_id:
+        description: The App Store Connect API key's ID
+        required: true
+      issuer_id:
+        description: Its issuer ID
+        required: true
+      private_key:
+        description: Its .p8 file
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build
+    if: inputs.testers != 'external, latest build'
+    permissions:
+      contents: write
+    uses: $/.github/workflows/apple-build.yml
+    with:
+      bundle_id: ${{ inputs.bundle_id }}
+      mac: ${{ inputs.mac }}
+      bump: ${{ inputs.bump }}
+      three_part_version: ${{ inputs.three_part_version }}
+      notes: ${{ inputs.what_to_test }}
+      testers: ${{ inputs.testers }}
+      internal_groups: ${{ inputs.internal_groups }}
+      external_groups: ${{ inputs.external_groups }}
+    secrets:
+      key_id: ${{ secrets.key_id }}
+      issuer_id: ${{ secrets.issuer_id }}
+      private_key: ${{ secrets.private_key }}
+
+  testers:
+    name: Testers
+    needs: build
+    if: ${{ !cancelled() && (needs.build.result == 'success' || needs.build.result == 'skipped') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    steps:
+      - uses: $/.github/actions/appstore
+      - name: Hand the builds to the testers
+        env:
+          ASC_KEY_ID: ${{ secrets.key_id }}
+          ASC_ISSUER_ID: ${{ secrets.issuer_id }}
+          ASC_PRIVATE_KEY: ${{ secrets.private_key }}
+          BUNDLE_ID: ${{ inputs.bundle_id }}
+          MAC: ${{ inputs.mac }}
+          LATEST: ${{ inputs.testers == 'external, latest build' }}
+          VERSION: ${{ needs.build.outputs.version }}
+          IOS_BUILD: ${{ needs.build.outputs.ios_build }}
+          MAC_BUILD: ${{ needs.build.outputs.mac_build }}
+          WHAT_TO_TEST: ${{ needs.build.outputs.what_to_test || inputs.what_to_test }}
+          TESTERS: ${{ inputs.testers == 'external, latest build' && 'external' || inputs.testers }}
+          INTERNAL_GROUPS: ${{ inputs.internal_groups }}
+          EXTERNAL_GROUPS: ${{ inputs.external_groups }}
+        run: |
+          appstore.py distribute --bundle-id "$BUNDLE_ID" --mac "$MAC" --latest "$LATEST" \
+            --version "$VERSION" --ios-build "$IOS_BUILD" --mac-build "$MAC_BUILD" --what-to-test="$WHAT_TO_TEST" \
+            --testers "$TESTERS" --internal-groups="$INTERNAL_GROUPS" --external-groups="$EXTERNAL_GROUPS"

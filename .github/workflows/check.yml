@@ -1,0 +1,63 @@
+name: Check the release tools
+
+# The apps use these files at @main: whatever breaks there breaks their next release.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/**'
+  pull_request:
+    paths:
+      - '.github/**'
+
+permissions:
+  contents: read
+
+jobs:
+  release-tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Test appstore.py
+        run: python3 .github/actions/appstore/test_appstore.py
+
+      - uses: $/.github/actions/appstore
+      - name: Run it as the workflows do
+        run: appstore.py --help
+
+      # actionlint doesn't know $/ yet. ./ is the same thing here, and lets it compare the inputs,
+      # secrets and outputs these files give each other.
+      - name: Check the workflows
+        run: |
+          sed -i 's|uses: \$/|uses: ./|' .github/workflows/*.yml
+          go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.12
+
+  # GitHub reads the workflows a run calls before it skips them: a mistake fails this run rather than
+  # an app's.
+  apple-testflight:
+    if: github.event_name == 'none'
+    permissions:
+      contents: write
+    uses: $/.github/workflows/apple-testflight.yml
+    with:
+      bundle_id: none
+    secrets:
+      key_id: none
+      issuer_id: none
+      private_key: none
+
+  apple-release:
+    if: github.event_name == 'none'
+    permissions:
+      contents: write
+    uses: $/.github/workflows/apple-release.yml
+    with:
+      name: none
+      bundle_id: none
+    secrets:
+      key_id: none
+      issuer_id: none
+      private_key: none
