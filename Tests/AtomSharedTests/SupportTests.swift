@@ -23,6 +23,8 @@ struct SupportTests {
         #expect(AboutMeApp.refine.repository == AboutMeApp.refine.page)
         #expect(AboutMeApp.bmsPilot.repository == nil)
         #expect(AboutMeApp.bmsPilot.page.host() == "atomtoto.github.io")
+        #expect(AboutMeApp.zePilot.repository == AboutMeApp.zePilot.page)
+        #expect(AboutMeApp.zePilot.page.absoluteString == "https://github.com/atomtoto/ZE-Pilot")
     }
 
     @Test("The page is translated, with the name of the app")
@@ -33,5 +35,7 @@ struct SupportTests {
         #expect(atomSharedString("Thanks for using \(app)!", locale: french) == "Merci d'utiliser Refine !")
         #expect(atomSharedString("Share \(app)", locale: french) == "Partager Refine")
         #expect(atomSharedString("Donate on Ko-fi", locale: french) == "Faire un don sur Ko-fi")
+        #expect(atomSharedString("See the battery, charge and fault codes of your Kangoo Z.E. through an OBD2 adapter.", locale: french)
+            == "La batterie, la recharge et les codes défaut de votre Kangoo Z.E., avec un adaptateur OBD2.")
     }
 }

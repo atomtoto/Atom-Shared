@@ -22,7 +22,7 @@ does the rest through the App Store Connect API. They share:
 | --- | --- |
 | `workflows/apple-testflight.yml` | The **TestFlight** workflow of every app: the build, What to Test, the internal and external testers. |
 | `workflows/apple-release.yml` | The whole **Release** workflow of Refine and Eval: TestFlight's internal testers, the App Store versions ready to submit, then a GitHub release with the Ad Hoc IPA and the notarized Mac app. |
-| `workflows/apple-build.yml` | The Apple build alone, for the **Release** workflows that have more to do: BMS Pilot's adds Android and Windows, Better YouTube's its own Mac app and AltStore PAL. |
+| `workflows/apple-build.yml` | The Apple build alone, for the **Release** workflows that have more to do: BMS Pilot's adds Android and Windows, ZE Pilot's Android, Better YouTube's its own Mac app and AltStore PAL. |
 | `actions/appstore` | `appstore.py`, which does all of this, for the jobs that call it themselves. |
 
 A run first checks App Store Connect and Xcode Cloud, and stops with what to fix

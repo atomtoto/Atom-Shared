@@ -342,6 +342,17 @@
         }
       }
     },
+    "See the battery, charge and fault codes of your Kangoo Z.E. through an OBD2 adapter." : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La batterie, la recharge et les codes défaut de votre Kangoo Z.E., avec un adaptateur OBD2."
+          }
+        }
+      }
+    },
     "Send" : {
       "extractionState" : "manual",
       "localizations" : {
