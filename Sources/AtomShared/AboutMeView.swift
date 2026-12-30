@@ -1,7 +1,7 @@
 import SwiftUI
 
 public enum AboutMeApp {
-    case eval, betterYouTube, bmsPilot, refine
+    case eval, betterYouTube, bmsPilot, refine, zePilot
 
     var name: String {
         switch self {
@@ -9,6 +9,7 @@ public enum AboutMeApp {
         case .betterYouTube: "Better YouTube"
         case .bmsPilot: "BMS Pilot"
         case .refine: "Refine"
+        case .zePilot: "ZE Pilot"
         }
     }
 
@@ -20,6 +21,7 @@ public enum AboutMeApp {
         case .betterYouTube: URL(string: "https://github.com/atomtoto/Better-YouTube")
         case .bmsPilot: nil
         case .refine: URL(string: "https://github.com/atomtoto/Refine")
+        case .zePilot: URL(string: "https://github.com/atomtoto/ZE-Pilot")
         }
     }
 
@@ -148,6 +150,14 @@ public struct AboutMeView<Feedback: View>: View {
                         description: "Analyse and enhance your music files on your iPhone, with before-and-after listening.",
                         destination: AboutMeApp.refine.page,
                         icon: "RefineAppIcon"
+                    )
+                }
+                if app != .zePilot {
+                    otherApp(
+                        "ZE Pilot",
+                        description: "See the battery, charge and fault codes of your Kangoo Z.E. through an OBD2 adapter.",
+                        destination: AboutMeApp.zePilot.page,
+                        icon: "ZEPilotAppIcon"
                     )
                 }
             } header: {
